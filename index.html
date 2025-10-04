@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Detalle para Lucero</title>
+  <style>
+    :root{
+      --bg:#000;
+      --text:#ffeef6;
+      --accent:#ff7bb1;
+    }
+    html,body{height:100%;margin:0;font-family: 'Palatino Linotype', 'Book Antiqua', serif;background:var(--bg);color:var(--text)}
+    body{
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><text x='30' y='40' font-size='30'>🌸</text><text x='150' y='70' font-size='32'>🌸</text><text x='80' y='160' font-size='30'>🌸</text><text x='180' y='180' font-size='28'>🌸</text><text x='10' y='130' font-size='34'>🌸</text></svg>");
+      background-repeat: repeat;
+      background-size: 220px 220px;
+      opacity: 1;
+    }
+    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:40px;box-sizing:border-box;}
+    .card{
+      max-width:820px;background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));backdrop-filter: blur(3px);padding:36px;border-radius:18px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.05);
+    }
+    .text-content{white-space:pre-wrap;font-size:20px;line-height:1.6;color:var(--text);}
+    a.playlist{display:inline-block;margin-top:18px;padding:10px 14px;border-radius:8px;background:transparent;border:1px solid rgba(255,123,177,0.18);color:var(--accent);text-decoration:none;font-weight:600;transition:all .3s}
+    a.playlist:hover{background:rgba(255,123,177,0.15);}
+    .controls{margin-top:18px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .controls label{font-size:13px;color:#f1dce6}
+    .controls input[type=range]{width:160px}
+    .small{font-size:13px;color:#f1dce6;opacity:0.9}
+    @media (max-width:640px){.card{padding:20px}.text-content{font-size:18px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div id="content" class="text-content">preciosa, me tomó tiempo pero ya asumí que esto ya no tiene retorno, se que no querías saber nada de mi, que te hablara ni te molestara mas, pero quería hacer un ultimo detalle antes de despedirme de ti, espero de corazón que el alejarte por completo de mi te haya ayudado, por mi parte he estado bien, mejor la verdad, ha sido complicado pero he estado poniéndole empeño, te pido nuevamente perdón por no haber podido hacer mejor las cosas, por no haber sido mas maduro para sobrellevar una relación seria, y por haber dicho cosas hirientes, que sepas que siempre tendrás un lugar en mi corazón pese a todo, no me arrepiento de haberte conocido, si en algún punto de tu vida me extrañas, espero que al menos este detalle te ayude a conservar bonitos recuerdos, no cierro la puerta a hablar nuevamente contigo, pero yo no te buscaré mas, solo quiero que seas feliz. te dejo una playlist hecha con canciones que hablan sobre lo que experimente a nivel emocional durante todo este proceso, si continuas leyendo esto, gracias por tu tiempo, cuídate muchísimo lucero de mis ojos, gracias por haberle dado algo de brillo a lo sombría que era mi vida 🖤</div>
+
+      <a class="playlist" href="https://youtube.com/playlist?list=PLT0rDDPr9_pk_fNZy9g5za5KuBIUgMJWf&si=XOSAwvzXY7N_9fJa" target="_blank" rel="noopener">Abrir playlist en YouTube</a>
+
+      <div class="controls" aria-hidden="false">
+        <div>
+          <label class="small">Tamaño de letra</label><br>
+          <input id="fontSize" type="range" min="14" max="36" value="20">
+        </div>
+        <div>
+          <label class="small">Fuente</label><br>
+          <select id="fontFamily">
+            <option value="Georgia, 'Times New Roman', serif">Clásica</option>
+            <option value="'Palatino Linotype', 'Book Antiqua', serif" selected>Elegante</option>
+            <option value="'Gill Sans', 'Trebuchet MS', sans-serif">Sans</option>
+            <option value="'Brush Script MT', cursive">Manuscrita</option>
+          </select>
+        </div>
+        <div>
+          <label class="small">Color del texto</label><br>
+          <input id="textColor" type="color" value="#ffeef6">
+        </div>
+        <div style="margin-left:auto;">
+          <button id="printBtn" style="padding:8px 10px;border-radius:8px;border:none;background:#ff7bb1;color:black;font-weight:700;cursor:pointer">Imprimir / Guardar PDF</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const content = document.getElementById('content');
+    const fontSize = document.getElementById('fontSize');
+    const fontFamily = document.getElementById('fontFamily');
+    const textColor = document.getElementById('textColor');
+    const printBtn = document.getElementById('printBtn');
+
+    fontSize.addEventListener('input', ()=>{content.style.fontSize = fontSize.value + 'px'});
+    fontFamily.addEventListener('change', ()=>{content.style.fontFamily = fontFamily.value});
+    textColor.addEventListener('input', ()=>{content.style.color = textColor.value});
+    printBtn.addEventListener('click', ()=>{window.print();});
+
+    content.style.fontSize = fontSize.value + 'px';
+    content.style.fontFamily = fontFamily.value;
+    content.style.color = textColor.value;
+  </script>
+</body>
+</html>
